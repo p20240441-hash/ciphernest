@@ -1,0 +1,42 @@
+@page
+@model CipherNest.Web.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="cn-card">
+  <h1 class="cn-h1">Create an account</h1>
+  <p class="cn-lead">Use the same email if you use the desktop app. <a asp-page="./Login">Log in</a></p>
+
+  <form method="post">
+    <div asp-validation-summary="ModelOnly" class="cn-val-summary"></div>
+    <div class="cn-field">
+      <label asp-for="Input.FirstName" class="cn-label"></label>
+      <input asp-for="Input.FirstName" class="cn-input" autocomplete="given-name"/>
+    </div>
+    <div class="cn-field">
+      <label asp-for="Input.LastName" class="cn-label"></label>
+      <input asp-for="Input.LastName" class="cn-input" autocomplete="family-name"/>
+    </div>
+    <div class="cn-field">
+      <label asp-for="Input.Email" class="cn-label"></label>
+      <input asp-for="Input.Email" class="cn-input" autocomplete="email"/>
+      <span asp-validation-for="Input.Email" class="cn-error"></span>
+    </div>
+    <div class="cn-field">
+      <label asp-for="Input.Password" class="cn-label"></label>
+      <input asp-for="Input.Password" class="cn-input" autocomplete="new-password"/>
+      <span asp-validation-for="Input.Password" class="cn-error"></span>
+    </div>
+    <div class="cn-field">
+      <label asp-for="Input.ConfirmPassword" class="cn-label"></label>
+      <input asp-for="Input.ConfirmPassword" class="cn-input" autocomplete="new-password"/>
+      <span asp-validation-for="Input.ConfirmPassword" class="cn-error"></span>
+    </div>
+    <button type="submit" class="cn-btn cn-btn-primary">Register</button>
+  </form>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial"/>
+}

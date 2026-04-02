@@ -1,0 +1,2 @@
+D:\inputFiles2\encryption\FileEncryptor.Wpf\publish\win-x64\FileEncryptor.pdb
+D:\inputFiles2\encryption\FileEncryptor.Wpf\publish\win-x64\FileEncryptor.exe

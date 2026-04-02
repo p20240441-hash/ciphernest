@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - File Encryptor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Sign in</h1>
+      <p class="subtitle">Enter your credentials to enable encryption/decryption on this device.</p>
+
+      {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+      {% endif %}
+
+      <section class="card">
+        <h2>Email / Password</h2>
+        <form action="/login/email" method="post">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" minlength="8" required />
+
+          <button type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Register</h2>
+        <form action="/register" method="post">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" required />
+
+          <label for="reg-password">Password</label>
+          <input id="reg-password" name="password" type="password" minlength="8" required />
+
+          <button type="submit">Create account</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Google Sign-In</h2>
+        <p class="subtitle">Uses your Google account via OAuth.</p>
+        {% if google_login_url %}
+          <a class="button-link" href="{{ google_login_url }}"><button type="button">Continue with Google</button></a>
+        {% else %}
+          <div class="subtitle">Google sign-in is disabled in local-only mode.</div>
+        {% endif %}
+      </section>
+
+      {% if warning %}
+      <div class="alert alert-error">{{ warning }}</div>
+      {% endif %}
+    </main>
+  </body>
+</html>
+

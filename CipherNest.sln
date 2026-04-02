@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FileEncryptor.Wpf", "FileEncryptor.Wpf\FileEncryptor.Wpf.csproj", "{E9346F47-0649-4BD6-A3A3-03509B04B499}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CipherNest.Web", "CipherNest.Web\CipherNest.Web.csproj", "{3CFD0A1D-BBE1-4777-A000-933A81A5B65C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E9346F47-0649-4BD6-A3A3-03509B04B499}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E9346F47-0649-4BD6-A3A3-03509B04B499}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E9346F47-0649-4BD6-A3A3-03509B04B499}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E9346F47-0649-4BD6-A3A3-03509B04B499}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3CFD0A1D-BBE1-4777-A000-933A81A5B65C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CFD0A1D-BBE1-4777-A000-933A81A5B65C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CFD0A1D-BBE1-4777-A000-933A81A5B65C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CFD0A1D-BBE1-4777-A000-933A81A5B65C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

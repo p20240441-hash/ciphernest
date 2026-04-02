@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - File Encryptor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>File Encryptor Dashboard</h1>
+      <p class="subtitle">Encrypt/decrypt stays local. Sign out anytime to lock the device.</p>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; gap:1rem; align-items:center;">
+          <div>
+            <div style="font-weight:700;">Signed in as: {{ user_email }}</div>
+            <div class="subtitle">Security token is required for encrypt/decrypt requests on this device.</div>
+          </div>
+          <a class="button-link" href="/logout"><button type="button">Sign out</button></a>
+        </div>
+      </div>
+
+      {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+      {% endif %}
+
+      <section class="card">
+        <h2>Choose an action</h2>
+        <div class="modal-actions">
+          <button type="button" id="encryptBtn">Encrypt</button>
+          <button type="button" id="decryptBtn">Decrypt</button>
+        </div>
+      </section>
+
+      <dialog id="encryptDialog" class="dialog">
+        <form action="/encrypt" method="post" enctype="multipart/form-data" class="dialog-form">
+          <input type="hidden" name="token" value="{{ instance_token }}" />
+          <h2>Encrypt File</h2>
+
+          <label for="enc-file">File</label>
+          <input id="enc-file" name="file" type="file" required />
+
+          <label for="enc-key">Key / Password</label>
+          <input id="enc-key" name="key" type="password" minlength="8" required />
+
+          <div class="dialog-actions">
+            <button type="button" id="encryptClose">Cancel</button>
+            <button type="submit">Encrypt and Download</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="decryptDialog" class="dialog">
+        <form action="/decrypt" method="post" enctype="multipart/form-data" class="dialog-form">
+          <input type="hidden" name="token" value="{{ instance_token }}" />
+          <h2>Decrypt File</h2>
+
+          <label for="dec-file">Encrypted File</label>
+          <input id="dec-file" name="file" type="file" required />
+
+          <label for="dec-key">Key / Password</label>
+          <input id="dec-key" name="key" type="password" minlength="8" required />
+
+          <div class="dialog-actions">
+            <button type="button" id="decryptClose">Cancel</button>
+            <button type="submit">Decrypt and Download</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+
+    <script>
+      const encryptBtn = document.getElementById("encryptBtn");
+      const decryptBtn = document.getElementById("decryptBtn");
+      const encryptDialog = document.getElementById("encryptDialog");
+      const decryptDialog = document.getElementById("decryptDialog");
+
+      encryptBtn?.addEventListener("click", () => encryptDialog.showModal());
+      decryptBtn?.addEventListener("click", () => decryptDialog.showModal());
+
+      const encryptClose = document.getElementById("encryptClose");
+      const decryptClose = document.getElementById("decryptClose");
+      encryptClose?.addEventListener("click", () => encryptDialog.close());
+      decryptClose?.addEventListener("click", () => decryptDialog.close());
+    </script>
+  </body>
+</html>
+

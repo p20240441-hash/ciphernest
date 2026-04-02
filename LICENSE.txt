@@ -1,0 +1,26 @@
+File Encryptor Dashboard - End User License Agreement (Sample)
+
+IMPORTANT: This is a placeholder sample EULA.
+Replace this file with your legal team's approved license before selling.
+
+1. Grant of License
+You are granted a non-exclusive, non-transferable license to install and use
+this software according to the purchased plan.
+
+2. Restrictions
+You may not reverse engineer, redistribute, sublicense, rent, lease, or
+otherwise make the software available to third parties without permission.
+
+3. No Warranty
+The software is provided "as is" without warranties of any kind, express or
+implied, including fitness for a particular purpose.
+
+4. Limitation of Liability
+The author/publisher is not liable for any direct, indirect, incidental, or
+consequential damages arising from software use.
+
+5. Data and Security
+Users are responsible for safe key management and backup of their own files.
+
+6. Termination
+This license terminates automatically if terms are violated.

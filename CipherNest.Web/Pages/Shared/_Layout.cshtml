@@ -1,0 +1,44 @@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>@ViewData["Title"] · Cipher Nest</title>
+  <link rel="stylesheet" href="~/css/ciphernest.css" asp-append-version="true"/>
+</head>
+<body class="cn-body">
+  <header class="cn-header">
+    <div class="cn-header-inner">
+      <a class="cn-brand" asp-page="/Index">
+        <span class="cn-brand-a">Cipher </span><span class="cn-brand-b">Nest</span>
+      </a>
+      <nav class="cn-nav">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+          <a asp-page="/Dashboard" class="cn-link">Dashboard</a>
+          <form class="cn-inline" method="post" asp-page="/Account/Logout">
+            <button type="submit" class="cn-btn cn-btn-ghost">Sign out</button>
+          </form>
+        }
+        else
+        {
+          <a asp-page="/Account/Login" class="cn-link">Log in</a>
+          <a asp-page="/Account/Register" class="cn-btn cn-btn-primary">Register</a>
+        }
+      </nav>
+    </div>
+  </header>
+  <main class="cn-main">
+    @RenderBody()
+  </main>
+  <footer class="cn-footer">
+    <span>Cipher Nest · Local-first encryption</span>
+    @if (Env.IsDevelopment())
+    {
+      <span class="cn-dev">Development</span>
+    }
+  </footer>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

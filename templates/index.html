@@ -1,0 +1,6 @@
+{# Kept for backward compatibility. App now uses login.html + dashboard.html #}
+{% if user_email %}
+  {% include "dashboard.html" %}
+{% else %}
+  {% include "login.html" %}
+{% endif %}

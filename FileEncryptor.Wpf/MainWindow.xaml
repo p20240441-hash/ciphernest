@@ -1,0 +1,517 @@
+<Window x:Class="FileEncryptor.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:FileEncryptor.Wpf"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Cipher Nest"
+        Height="640" Width="1000"
+        MinHeight="560" MinWidth="400"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI Variable, Segoe UI"
+        Foreground="{StaticResource BrushTextPrimary}">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="0"
+                        ResizeBorderThickness="6"
+                        CornerRadius="0"
+                        GlassFrameThickness="0"
+                        UseAeroCaptionButtons="False"/>
+  </shell:WindowChrome.WindowChrome>
+  <Window.Background>
+    <SolidColorBrush Color="#0B0A10"/>
+  </Window.Background>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="36"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- Custom top bar -->
+    <Border Grid.Row="0" Background="#120F1F" BorderBrush="#2A2550" BorderThickness="0,0,0,1">
+      <Grid MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+          <TextBlock Text="Cipher " FontWeight="SemiBold" FontSize="13" Foreground="#E5E7EB"/>
+          <TextBlock Text="Nest" FontWeight="SemiBold" FontSize="13" Foreground="#A78BFA"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Content="—"
+                  Width="40"
+                  Height="28"
+                  Margin="0"
+                  Padding="0"
+                  Click="MinimizeWindow_Click"
+                  ToolTip="Minimize"/>
+          <Button Content="▢"
+                  Width="40"
+                  Height="28"
+                  Margin="0"
+                  Padding="0"
+                  Click="ToggleMaximizeWindow_Click"
+                  ToolTip="Maximize / Restore"/>
+          <Button Content="✕"
+                  Width="44"
+                  Height="28"
+                  Margin="0"
+                  Padding="0"
+                  Foreground="#FCA5A5"
+                  Click="CloseWindow_Click"
+                  ToolTip="Close"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Auth: split hero + form -->
+    <Grid x:Name="AuthPanel" Grid.Row="1" Visibility="Visible">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition x:Name="AuthColLeft" Width="0.5*"/>
+        <ColumnDefinition x:Name="AuthColRight" Width="0.5*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition x:Name="AuthRowTop" Height="*"/>
+        <RowDefinition x:Name="AuthRowBottom" Height="0"/>
+      </Grid.RowDefinitions>
+
+      <!-- Left: branding -->
+      <Border Grid.Row="0" Grid.Column="0" ClipToBounds="True">
+        <Grid>
+          <Image x:Name="HeroAuthImage"
+                 Source="/Assets/hero-auth.png"
+                 Stretch="UniformToFill"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"/>
+          <Rectangle Opacity="0.58">
+            <Rectangle.Fill>
+              <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                <GradientStop Color="#2E1065" Offset="0"/>
+                <GradientStop Color="#1E0B3D" Offset="0.45"/>
+                <GradientStop Color="#0C0618" Offset="1"/>
+              </LinearGradientBrush>
+            </Rectangle.Fill>
+          </Rectangle>
+          <Rectangle Opacity="0.35">
+            <Rectangle.Fill>
+              <RadialGradientBrush GradientOrigin="0.3,0.2" Center="0.3,0.2" RadiusX="0.9" RadiusY="0.85">
+                <GradientStop Color="#6D28D9" Offset="0"/>
+                <GradientStop Color="Transparent" Offset="1"/>
+              </RadialGradientBrush>
+            </Rectangle.Fill>
+          </Rectangle>
+          <Grid Margin="28,24,28,32">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel LastChildFill="False">
+              <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="22" FontWeight="Bold">
+                <Run Text="Cipher " Foreground="#FFFFFF"/>
+                <Run Text="Nest" Foreground="#C4B5FD"/>
+              </TextBlock>
+              <Button DockPanel.Dock="Right"
+                      Content="Go to website  →"
+                      Click="OpenWebsiteLogin_Click"
+                      Style="{StaticResource PillGhostButton}"
+                      Foreground="#F8FAFC"
+                      ToolTip="Open the Cipher Nest website"/>
+            </DockPanel>
+            <StackPanel x:Name="HeroAuthSlideContent" Grid.Row="2" VerticalAlignment="Bottom">
+              <!-- Static feature tiles -->
+              <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="8"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="8"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" CornerRadius="10" Padding="12,10" BorderBrush="#35FFFFFF" BorderThickness="1" Background="#18000000">
+                  <StackPanel>
+                    <TextBlock Text="Local only" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                    <TextBlock Text="Nothing leaves your PC" FontSize="11" Foreground="#C4B5FD" Margin="0,4,0,0" TextWrapping="Wrap" Opacity="0.95"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="2" CornerRadius="10" Padding="12,10" BorderBrush="#35FFFFFF" BorderThickness="1" Background="#18000000">
+                  <StackPanel>
+                    <TextBlock Text="Modern ciphers" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                    <TextBlock Text="AES-GCM &amp; ChaCha20-Poly1305" FontSize="11" Foreground="#C4B5FD" Margin="0,4,0,0" TextWrapping="Wrap" Opacity="0.95"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="4" CornerRadius="10" Padding="12,10" BorderBrush="#35FFFFFF" BorderThickness="1" Background="#18000000">
+                  <StackPanel>
+                    <TextBlock Text="Smart decrypt" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                    <TextBlock Text="Format read from file header" FontSize="11" Foreground="#C4B5FD" Margin="0,4,0,0" TextWrapping="Wrap" Opacity="0.95"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+              <!-- Carousel copy -->
+              <TextBlock x:Name="HeroAuthHeadline"
+                         FontSize="22"
+                         FontWeight="SemiBold"
+                         Foreground="#F8FAFC"
+                         TextWrapping="Wrap"
+                         LineHeight="28"/>
+              <TextBlock x:Name="HeroAuthTagline"
+                         FontSize="13"
+                         Foreground="#C4B5FD"
+                         Margin="0,10,0,0"
+                         TextWrapping="Wrap"
+                         Opacity="0.95"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,22,0,0">
+                <Border x:Name="HeroAuthDot0" Width="32" Height="4" Background="#FFFFFF" CornerRadius="2" Margin="4,0" Cursor="Hand" MouseLeftButtonDown="HeroCarouselDot_Click" Tag="0"/>
+                <Border x:Name="HeroAuthDot1" Width="32" Height="4" Background="#FFFFFF" Opacity="0.25" CornerRadius="2" Margin="4,0" Cursor="Hand" MouseLeftButtonDown="HeroCarouselDot_Click" Tag="1"/>
+                <Border x:Name="HeroAuthDot2" Width="32" Height="4" Background="#FFFFFF" Opacity="0.25" CornerRadius="2" Margin="4,0" Cursor="Hand" MouseLeftButtonDown="HeroCarouselDot_Click" Tag="2"/>
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <!-- Right: sign in / register -->
+      <ScrollViewer x:Name="AuthScroll"
+                    Grid.Row="0" Grid.Column="1"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled"
+                    Padding="40,36,48,36"
+                    Background="#0E0C14">
+        <Grid HorizontalAlignment="Stretch">
+          <StackPanel x:Name="LoginPanel" HorizontalAlignment="Stretch">
+            <TextBlock Text="Sign in"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Foreground="#F8FAFC"/>
+            <TextBlock Margin="0,8,0,24" FontSize="14" Foreground="{StaticResource BrushTextSecondary}">
+              <Run Text="Need an account? "/>
+              <Hyperlink Click="OpenWebsiteRegister_Click" Foreground="#C4B5FD" TextDecorations="Underline">Register on the website</Hyperlink>
+            </TextBlock>
+
+            <TextBlock Text="Email" FontSize="12" Foreground="{StaticResource BrushTextMuted}" Margin="0,0,0,6"/>
+            <TextBox x:Name="LoginEmail"
+                     TabIndex="0"
+                     Style="{StaticResource FormTextBox}"
+                     AutomationProperties.AutomationId="LoginEmail"/>
+
+            <TextBlock Text="Password" FontSize="12" Foreground="{StaticResource BrushTextMuted}" Margin="0,0,0,6"/>
+            <local:PasswordWithReveal x:Name="LoginPassword"
+                                      TabIndex="1"
+                                      AutomationProperties.AutomationId="LoginPassword"/>
+
+            <Button Content="Sign in"
+                    TabIndex="2"
+                    Click="SignIn_Click"
+                    IsDefault="True"
+                    Style="{StaticResource PurpleAccentButton}"/>
+
+            <Grid Margin="0,28,0,20" Height="22">
+              <Border Height="1" VerticalAlignment="Center" Background="#2A2535"/>
+              <Border Background="#0E0C14" Padding="14,0" HorizontalAlignment="Center">
+                <TextBlock Text="Or continue with" FontSize="12" Foreground="{StaticResource BrushTextMuted}"/>
+              </Border>
+            </Grid>
+
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Button Grid.Column="0"
+                      Style="{StaticResource SocialButton}"
+                      IsEnabled="False"
+                      ToolTip="Not connected in this build">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="G" FontWeight="Bold" Foreground="#EA4335" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="Google" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Grid.Column="1"
+                      Margin="8,0,0,0"
+                      Style="{StaticResource SocialButton}"
+                      IsEnabled="False"
+                      ToolTip="Not connected in this build">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="" FontSize="15" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="Apple" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </Grid>
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+      <!-- When narrow: the right pane is moved to row=1, column=0 by triggers. -->
+    </Grid>
+
+    <!-- Main vault: same split -->
+    <Grid x:Name="MainPanel" Grid.Row="1" Visibility="Collapsed">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition x:Name="MainColLeft" Width="0.5*"/>
+        <ColumnDefinition x:Name="MainColRight" Width="0.5*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition x:Name="MainRowTop" Height="*"/>
+        <RowDefinition x:Name="MainRowBottom" Height="0"/>
+      </Grid.RowDefinitions>
+
+      <Border Grid.Row="0" Grid.Column="0" ClipToBounds="True">
+        <Grid>
+          <Image x:Name="HeroMainImage"
+                 Source="/Assets/Gemini_Generated_Image_wio1yqwio1yqwio1.png"
+                 Stretch="UniformToFill"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"/>
+          <Rectangle Opacity="0.62">
+            <Rectangle.Fill>
+              <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                <GradientStop Color="#312E81" Offset="0"/>
+                <GradientStop Color="#1E1B4B" Offset="0.5"/>
+                <GradientStop Color="#0C0618" Offset="1"/>
+              </LinearGradientBrush>
+            </Rectangle.Fill>
+          </Rectangle>
+          <Rectangle Opacity="0.28">
+            <Rectangle.Fill>
+              <RadialGradientBrush GradientOrigin="0.7,0.3" Center="0.7,0.3" RadiusX="0.85" RadiusY="0.8">
+                <GradientStop Color="#7C3AED" Offset="0"/>
+                <GradientStop Color="Transparent" Offset="1"/>
+              </RadialGradientBrush>
+            </Rectangle.Fill>
+          </Rectangle>
+          <Grid Margin="28,24,28,32">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock FontSize="22" FontWeight="Bold">
+              <Run Text="Cipher " Foreground="#FFFFFF"/>
+              <Run Text="Nest" Foreground="#C4B5FD"/>
+            </TextBlock>
+            <StackPanel x:Name="HeroMainSlideContent" Grid.Row="2" VerticalAlignment="Bottom">
+              <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="8"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="8"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" CornerRadius="10" Padding="12,10" BorderBrush="#35FFFFFF" BorderThickness="1" Background="#18000000">
+                  <StackPanel>
+                    <TextBlock Text="Your vault" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                    <TextBlock Text="Keys stay on device" FontSize="11" Foreground="#C4B5FD" Margin="0,4,0,0" TextWrapping="Wrap" Opacity="0.95"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="2" CornerRadius="10" Padding="12,10" BorderBrush="#35FFFFFF" BorderThickness="1" Background="#18000000">
+                  <StackPanel>
+                    <TextBlock Text="Encrypt" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                    <TextBlock Text="Choose algorithm &amp; save .enc" FontSize="11" Foreground="#C4B5FD" Margin="0,4,0,0" TextWrapping="Wrap" Opacity="0.95"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="4" CornerRadius="10" Padding="12,10" BorderBrush="#35FFFFFF" BorderThickness="1" Background="#18000000">
+                  <StackPanel>
+                    <TextBlock Text="Decrypt" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC"/>
+                    <TextBlock Text="Header picks the right routine" FontSize="11" Foreground="#C4B5FD" Margin="0,4,0,0" TextWrapping="Wrap" Opacity="0.95"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+              <TextBlock x:Name="HeroMainHeadline"
+                         FontSize="22"
+                         FontWeight="SemiBold"
+                         Foreground="#F8FAFC"
+                         TextWrapping="Wrap"
+                         LineHeight="28"/>
+              <TextBlock x:Name="HeroMainTagline"
+                         FontSize="13"
+                         Foreground="#C4B5FD"
+                         Margin="0,10,0,0"
+                         TextWrapping="Wrap"
+                         Opacity="0.95"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,22,0,0">
+                <Border x:Name="HeroMainDot0" Width="32" Height="4" Background="#FFFFFF" CornerRadius="2" Margin="4,0" Cursor="Hand" MouseLeftButtonDown="HeroCarouselDot_Click" Tag="0"/>
+                <Border x:Name="HeroMainDot1" Width="32" Height="4" Background="#FFFFFF" Opacity="0.25" CornerRadius="2" Margin="4,0" Cursor="Hand" MouseLeftButtonDown="HeroCarouselDot_Click" Tag="1"/>
+                <Border x:Name="HeroMainDot2" Width="32" Height="4" Background="#FFFFFF" Opacity="0.25" CornerRadius="2" Margin="4,0" Cursor="Hand" MouseLeftButtonDown="HeroCarouselDot_Click" Tag="2"/>
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <ScrollViewer x:Name="MainScroll"
+                    Grid.Row="0" Grid.Column="1"
+                    VerticalScrollBarVisibility="Auto"
+                    Padding="40,36,48,36"
+                    Background="#0E0C14"
+                    AllowDrop="True"
+                    DragOver="VaultScroll_DragOver"
+                    Drop="VaultScroll_Drop">
+        <StackPanel x:Name="VaultContainer" HorizontalAlignment="Stretch">
+          <DockPanel Margin="0,0,0,20" LastChildFill="True">
+            <Button Content="Sign out"
+                    DockPanel.Dock="Right"
+                    HorizontalAlignment="Right"
+                    Click="SignOut_Click"
+                    Style="{StaticResource PillGhostButton}"
+                    Foreground="#F8FAFC"/>
+            <TextBlock x:Name="UserLabel"
+                       DockPanel.Dock="Left"
+                       VerticalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="#E2E8F0"
+                       TextWrapping="Wrap"/>
+          </DockPanel>
+
+          <TextBlock Text="File"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource BrushTextSecondary}"
+                     Margin="0,0,0,6"/>
+          <TextBlock x:Name="VaultFileEmptyHint"
+                     Text="No file selected. Drop a file onto this pane or use Upload."
+                     FontSize="12"
+                     Foreground="{StaticResource BrushTextMuted}"
+                     TextWrapping="Wrap"
+                     Margin="0,0,0,8"/>
+          <Button x:Name="VaultUploadButton"
+                  TabIndex="0"
+                  Content="Upload file"
+                  HorizontalAlignment="Stretch"
+                  Click="SelectFile_Click"
+                  Style="{StaticResource PurpleAccentButton}"
+                  Margin="0,0,0,8"/>
+          <TextBox x:Name="SelectedFilePath"
+                   TabIndex="1"
+                   Style="{StaticResource FormTextBox}"
+                   IsReadOnly="True"
+                   Text=""
+                   TextChanged="SelectedFilePath_TextChanged"
+                   ToolTip="Selected file path"
+                   Foreground="{StaticResource BrushTextMuted}"/>
+
+          <TextBlock Text="Encryption type"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource BrushTextSecondary}"
+                     Margin="0,16,0,6"/>
+          <ComboBox x:Name="EncryptionTypeCombo"
+                    TabIndex="2"
+                    SelectionChanged="EncryptionTypeCombo_SelectionChanged">
+            <ComboBoxItem Content="AES-256-GCM · ENCAPP1 (PBKDF2 600k) — recommended"
+                          Tag="encapp1"
+                          IsSelected="True"/>
+            <ComboBoxItem Content="AES-256-GCM · ENCAPP1 (PBKDF2 1M, stronger key derivation)"
+                          Tag="encapp_pbkdf2_1m"/>
+            <ComboBoxItem Content="ChaCha20-Poly1305 (AEAD, RFC 8439)"
+                          Tag="chacha20_poly1305"/>
+            <ComboBoxItem Content="AES-256-CBC + HMAC-SHA256 (encrypt-then-MAC)"
+                          Tag="aes_cbc_hmac"/>
+            <ComboBoxItem Content="ChaCha20-Poly1305 (PBKDF2 1M)"
+                          Tag="chacha20_pbkdf2_1m"/>
+          </ComboBox>
+          <TextBlock x:Name="EncryptionTypeHint"
+                     TextWrapping="Wrap"
+                     FontSize="12"
+                     Foreground="{StaticResource BrushWarning}"
+                     Margin="0,0,0,8"
+                     Visibility="Collapsed"/>
+
+          <TextBlock Text="Enter your key"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource BrushTextSecondary}"
+                     Margin="0,8,0,6"/>
+          <local:PasswordWithReveal x:Name="FilePasswordBox"
+                                   TabIndex="3"
+                                   ToolTip="Your encryption key — never sent to a server"/>
+
+          <Grid x:Name="VaultStrengthBars" Height="4" Margin="0,-4,0,10">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="5"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="5"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="5"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border x:Name="VaultStrengthBar0" Grid.Column="0" Background="#3F3F46" CornerRadius="2"/>
+            <Border x:Name="VaultStrengthBar1" Grid.Column="2" Background="#3F3F46" CornerRadius="2"/>
+            <Border x:Name="VaultStrengthBar2" Grid.Column="4" Background="#3F3F46" CornerRadius="2"/>
+            <Border x:Name="VaultStrengthBar3" Grid.Column="6" Background="#3F3F46" CornerRadius="2"/>
+          </Grid>
+          <TextBlock x:Name="VaultStrengthLabel"
+                     FontSize="11"
+                     Foreground="{StaticResource BrushTextMuted}"
+                     Margin="0,0,0,12"
+                     TextWrapping="Wrap"/>
+
+          <TextBlock Text="Actions"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource BrushTextSecondary}"
+                     Margin="0,16,0,8"/>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <Button x:Name="EncryptButton"
+                    TabIndex="4"
+                    Content="Encrypt"
+                    Click="Encrypt_Click"
+                    MinWidth="120"
+                    Style="{StaticResource AccentButton}"/>
+            <Button Content="Decrypt"
+                    TabIndex="5"
+                    Click="Decrypt_Click"
+                    MinWidth="120"/>
+          </StackPanel>
+
+          <TextBlock x:Name="StatusText"
+                     Margin="0,16,0,0"
+                     TextWrapping="Wrap"
+                     Foreground="{StaticResource BrushTextSecondary}"
+                     FontSize="13"/>
+
+          <TextBlock Text="Activity log"
+                     FontSize="12"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource BrushTextSecondary}"
+                     Margin="0,20,0,8"/>
+          <TextBlock Text="Recent encrypt and decrypt events (file names only — full paths are not stored)."
+                     FontSize="11"
+                     Foreground="{StaticResource BrushTextMuted}"
+                     TextWrapping="Wrap"
+                     Margin="0,0,0,8"/>
+          <TextBox x:Name="ActivityLogView"
+                   TabIndex="6"
+                   IsReadOnly="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   MaxHeight="200"
+                   FontSize="12"
+                   FontFamily="Consolas,Cascadia Mono,Segoe UI"
+                   Padding="10,8"
+                   Margin="0,0,0,10"
+                   Background="#151018"
+                   BorderBrush="#2A2535"
+                   Foreground="{StaticResource BrushTextSecondary}"
+                   BorderThickness="1"/>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+            <Button Content="Export log"
+                    TabIndex="7"
+                    Click="ExportActivityLog_Click"
+                    Style="{StaticResource GhostButton}"
+                    MinWidth="0"
+                    Margin="0,4,8,4"/>
+            <Button Content="Clear log"
+                    TabIndex="8"
+                    Click="ClearActivityLog_Click"
+                    MinWidth="0"
+                    Margin="0,4,8,4"/>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>

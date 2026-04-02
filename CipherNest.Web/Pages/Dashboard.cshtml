@@ -1,0 +1,59 @@
+@page
+@model CipherNest.Web.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="cn-card cn-card-wide">
+  <h1 class="cn-h1">Activity log</h1>
+  <p class="cn-lead">Encrypt and decrypt events synced from the Cipher Nest desktop app (file names only).</p>
+
+  @if (Model.Entries.Count == 0)
+  {
+    <div class="cn-empty">No activity yet. Post events from the app using the API, or add entries via API tools.</div>
+  }
+  else
+  {
+    <div class="cn-table-wrap">
+      <table class="cn-table">
+        <thead>
+        <tr>
+          <th>Time (UTC)</th>
+          <th>Kind</th>
+          <th>Result</th>
+          <th>Details</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var e in Model.Entries)
+        {
+          <tr>
+            <td>@e.Utc.ToUniversalTime().ToString("yyyy-MM-dd HH:mm:ss")</td>
+            <td>@e.Kind</td>
+            <td class="@(e.Success ? "cn-badge-ok" : "cn-badge-fail")">@(e.Success ? "OK" : "Failed")</td>
+            <td>
+              @if (!string.IsNullOrEmpty(e.InputFile))
+              {
+                <span>@e.InputFile</span>
+              }
+              @if (!string.IsNullOrEmpty(e.OutputFile))
+              {
+                <span> → @e.OutputFile</span>
+              }
+              @if (!e.Success && !string.IsNullOrEmpty(e.ErrorHint))
+              {
+                <span> — @e.ErrorHint</span>
+              }
+            </td>
+          </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <div class="cn-api-hint">
+    <strong>API</strong> · POST /api/v1/auth/token (JSON email + password) → JWT · then POST /api/v1/Activity with Bearer token.
+    See README for curl examples.
+  </div>
+</div>

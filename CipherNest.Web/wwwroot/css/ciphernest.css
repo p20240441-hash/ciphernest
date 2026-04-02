@@ -1,0 +1,246 @@
+/* Cipher Nest — aligned with desktop app (dark purple) */
+:root {
+  --cn-bg: #0b0a10;
+  --cn-panel: #0e0c14;
+  --cn-surface: #111827;
+  --cn-border: #2a2550;
+  --cn-text: #f1f5f9;
+  --cn-muted: #94a3b8;
+  --cn-accent: #7c3aed;
+  --cn-accent-hover: #8b5cf6;
+  --cn-danger: #f87171;
+  --cn-ok: #22c55e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  background: var(--cn-bg);
+  color: var(--cn-text);
+}
+
+.cn-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.cn-header {
+  background: #120f1f;
+  border-bottom: 1px solid var(--cn-border);
+  padding: 0 1.25rem;
+}
+
+.cn-header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+}
+
+.cn-brand {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.cn-brand-a { color: #e5e7eb; }
+.cn-brand-b { color: #c4b5fd; }
+
+.cn-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cn-link {
+  color: var(--cn-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.cn-link:hover { color: var(--cn-text); }
+
+.cn-inline { display: inline; margin: 0; }
+
+.cn-main {
+  flex: 1;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.cn-footer {
+  padding: 1rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--cn-muted);
+  border-top: 1px solid #1e1b2e;
+  text-align: center;
+}
+
+.cn-dev {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: #312e81;
+  color: #c4b5fd;
+  font-size: 0.7rem;
+}
+
+/* Forms */
+.cn-card {
+  background: var(--cn-panel);
+  border: 1px solid var(--cn-border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.cn-card-wide {
+  max-width: 100%;
+}
+
+.cn-h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.cn-lead {
+  color: var(--cn-muted);
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.cn-field { margin-bottom: 1rem; }
+
+.cn-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--cn-muted);
+  margin-bottom: 0.35rem;
+}
+
+.cn-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid #1e3a5c;
+  background: var(--cn-surface);
+  color: var(--cn-text);
+  font-size: 1rem;
+}
+
+.cn-input:focus {
+  outline: none;
+  border-color: #a78bfa;
+}
+
+.cn-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--cn-muted);
+}
+
+.cn-error {
+  color: var(--cn-danger);
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.cn-val-summary {
+  color: var(--cn-danger);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.cn-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.25rem;
+  font-family: inherit;
+}
+
+.cn-btn-primary {
+  background: var(--cn-accent);
+  color: #fff;
+  width: 100%;
+  padding: 0.75rem;
+}
+.cn-btn-primary:hover { background: var(--cn-accent-hover); }
+
+.cn-btn-ghost {
+  background: transparent;
+  color: var(--cn-text);
+  border: 1px solid var(--cn-border);
+}
+.cn-btn-ghost:hover { background: rgba(255,255,255,0.06); }
+
+.cn-row-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+/* Table */
+.cn-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--cn-border);
+  border-radius: 12px;
+  background: var(--cn-panel);
+}
+
+.cn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.cn-table th,
+.cn-table td {
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid #1e1b2e;
+}
+
+.cn-table th {
+  color: var(--cn-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cn-table tr:last-child td { border-bottom: none; }
+
+.cn-badge-ok { color: var(--cn-ok); font-weight: 600; }
+.cn-badge-fail { color: var(--cn-danger); font-weight: 600; }
+
+.cn-empty {
+  color: var(--cn-muted);
+  padding: 2rem;
+  text-align: center;
+}
+
+.cn-api-hint {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #151018;
+  border: 1px solid #2a2535;
+  font-size: 0.8rem;
+  color: var(--cn-muted);
+  font-family: ui-monospace, Consolas, monospace;
+}

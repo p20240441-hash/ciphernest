@@ -1,0 +1,33 @@
+@page
+@model CipherNest.Web.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="cn-card">
+  <h1 class="cn-h1">Log in</h1>
+  <p class="cn-lead">Access your online activity log. New here? <a asp-page="./Register">Create an account</a></p>
+
+  <form method="post">
+    <div asp-validation-summary="ModelOnly" class="cn-val-summary"></div>
+    <div class="cn-field">
+      <label asp-for="Input.Email" class="cn-label"></label>
+      <input asp-for="Input.Email" class="cn-input" autocomplete="username"/>
+      <span asp-validation-for="Input.Email" class="cn-error"></span>
+    </div>
+    <div class="cn-field">
+      <label asp-for="Input.Password" class="cn-label"></label>
+      <input asp-for="Input.Password" class="cn-input" autocomplete="current-password"/>
+      <span asp-validation-for="Input.Password" class="cn-error"></span>
+    </div>
+    <div class="cn-field cn-check">
+      <input asp-for="Input.RememberMe"/>
+      <label asp-for="Input.RememberMe"></label>
+    </div>
+    <button type="submit" class="cn-btn cn-btn-primary">Log in</button>
+  </form>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial"/>
+}
